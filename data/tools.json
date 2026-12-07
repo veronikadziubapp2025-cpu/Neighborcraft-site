@@ -1,0 +1,1169 @@
+[
+  {
+    "id": "bosch-gbh-2-26",
+    "name": "Перфоратор Bosch GBH 2-26",
+    "category": "perforators",
+    "categoryLabel": "Перфоратори",
+    "image": "assets/images/bosch-gbh-2-26.jpg",
+    "imageAlt": "Перфоратор Bosch GBH 2-26",
+    "pricePerDay": 450,
+    "deposit": 1000,
+    "availability": "available",
+    "tags": [
+      "shelf",
+      "demolition",
+      "concrete",
+      "brick"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Тільки перфоратор",
+        "pricePerDay": 0
+      },
+      {
+        "id": "drills",
+        "label": "Набір свердел (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Свердла й пилозбірник (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Тільки перфоратор",
+        "pricePerDay": 0
+      },
+      {
+        "id": "drills",
+        "label": "Набір свердел (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Свердла й пилозбірник (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для свердління отворів і легкого демонтажу в бетоні та цеглі.",
+    "howToUse": "Встановіть відповідне SDS-plus свердло або зубило, надійно зафіксуйте оснастку та використовуйте захист очей і слуху.",
+    "pickupLocation": "Франківський район; ТРЦ Victoria Gardens",
+    "district": "frankivskyi",
+    "districtLabel": "Франківський район",
+    "meetupSpotId": "victoria-gardens",
+    "meetupSpotName": "ТРЦ Victoria Gardens",
+    "lat": 49.807269999999995,
+    "lng": 23.97842
+  },
+  {
+    "id": "dewalt-laser-level",
+    "name": "Лазерний нівелір DeWalt",
+    "category": "measuring-tools",
+    "categoryLabel": "Вимірювання",
+    "image": "assets/images/dewalt-laser-level.webp",
+    "imageAlt": "Лазерний нівелір DeWalt",
+    "pricePerDay": 320,
+    "deposit": 1200,
+    "availability": "available",
+    "tags": [
+      "measuring"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для розмітки рівних ліній під час монтажу полиць, перегородок і оздоблення.",
+    "howToUse": "Поставте нівелір на стійку поверхню, дочекайтеся стабілізації променя та перевірте комплектність перед роботою.",
+    "pickupLocation": "Сихівський район; ТРЦ «Шувар»",
+    "district": "sykhivskyi",
+    "districtLabel": "Сихівський район",
+    "meetupSpotId": "shuwar",
+    "meetupSpotName": "ТРЦ «Шувар»",
+    "lat": 49.7937,
+    "lng": 24.0478
+  },
+  {
+    "id": "karcher-pressure-washer",
+    "name": "Мийка високого тиску Kärcher",
+    "category": "pressure-washers",
+    "categoryLabel": "Мийки високого тиску",
+    "image": "assets/images/tools/karcher-pressure-washer.webp",
+    "imageAlt": "Мийка високого тиску Kärcher",
+    "pricePerDay": 400,
+    "deposit": 1500,
+    "availability": "available",
+    "tags": [
+      "cleaning"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для очищення автомобіля, доріжок, терас і садового обладнання струменем води під тиском.",
+    "howToUse": "Під’єднайте подачу води до ввімкнення, починайте з широкої насадки та не спрямовуйте струмінь на людей чи крихкі поверхні.",
+    "pickupLocation": "Шевченківський район; ТРЦ Forum Lviv",
+    "district": "shevchenkivskyi",
+    "districtLabel": "Шевченківський район",
+    "meetupSpotId": "forum-lviv",
+    "meetupSpotName": "ТРЦ Forum Lviv",
+    "lat": 49.85013,
+    "lng": 24.02278
+  },
+  {
+    "id": "makita-cordless-drill",
+    "name": "Акумуляторний дриль Makita",
+    "category": "drills",
+    "categoryLabel": "Дрилі",
+    "image": "assets/images/makita-drill.webp",
+    "imageAlt": "Акумуляторний дриль Makita",
+    "pricePerDay": 300,
+    "deposit": 900,
+    "availability": "available",
+    "tags": [
+      "shelf",
+      "wood",
+      "brick"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для свердління отворів і закручування кріплень у дереві та інших сумісних матеріалах.",
+    "howToUse": "Підберіть свердло або біту, перевірте заряд акумулятора та налаштуйте момент затягування під матеріал.",
+    "pickupLocation": "Залізничний район; Сільпо / ТВК «Південний»",
+    "district": "zaliznychnyi",
+    "districtLabel": "Залізничний район",
+    "meetupSpotId": "pivdennyi-silpo",
+    "meetupSpotName": "Сільпо / ТВК «Південний»",
+    "lat": 49.81117,
+    "lng": 23.97262
+  },
+  {
+    "id": "dewalt-dcd791-driver",
+    "name": "Акумуляторний шуруповерт DeWalt DCD791",
+    "category": "power-tools",
+    "categoryLabel": "Електроінструменти",
+    "image": "assets/images/cordless-drill.webp",
+    "imageAlt": "Акумуляторний шуруповерт DeWalt DCD791",
+    "pricePerDay": 300,
+    "deposit": 800,
+    "availability": "available",
+    "tags": [
+      "shelf",
+      "wood",
+      "brick"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для монтажу меблів і закручування шурупів у дерев’яних та інших сумісних деталях.",
+    "howToUse": "Встановіть відповідну біту, відрегулюйте муфту моменту та перед роботою перевірте заряд акумулятора.",
+    "pickupLocation": "Личаківський район; Сільпо",
+    "district": "lychakivskyi",
+    "districtLabel": "Личаківський район",
+    "meetupSpotId": "pasichna-silpo",
+    "meetupSpotName": "Сільпо",
+    "lat": 49.8165,
+    "lng": 24.0721
+  },
+  {
+    "id": "makita-ga5030-angle-grinder",
+    "name": "Кутова шліфмашина Makita GA5030",
+    "category": "power-tools",
+    "categoryLabel": "Електроінструменти",
+    "image": "assets/images/angle-grinder.webp",
+    "imageAlt": "Кутова шліфмашина Makita GA5030",
+    "pricePerDay": 250,
+    "deposit": 700,
+    "availability": "available",
+    "tags": [
+      "demolition",
+      "concrete",
+      "brick",
+      "wood"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для шліфування та різання матеріалів відповідним диском і лише в межах призначення інструмента.",
+    "howToUse": "Перевірте диск, кожух і фіксацію заготовки; працюйте в окулярах, рукавицях і захисті слуху.",
+    "pickupLocation": "Галицький район; ТЦ «Магнус»",
+    "district": "halytskyi",
+    "districtLabel": "Галицький район",
+    "meetupSpotId": "magnus",
+    "meetupSpotName": "ТЦ «Магнус»",
+    "lat": 49.84603,
+    "lng": 24.02368
+  },
+  {
+    "id": "bosch-pst-700-jigsaw",
+    "name": "Електролобзик Bosch PST 700 E",
+    "category": "power-tools",
+    "categoryLabel": "Електроінструменти",
+    "image": "assets/images/jigsaw.webp",
+    "imageAlt": "Електролобзик Bosch PST 700 E",
+    "pricePerDay": 220,
+    "deposit": 600,
+    "availability": "available",
+    "tags": [
+      "shelf",
+      "wood"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для фігурного й прямого розпилювання деревини та сумісних листових матеріалів.",
+    "howToUse": "Підберіть полотно до матеріалу, міцно закріпіть заготовку й дочекайтеся повної зупинки полотна перед відкладанням.",
+    "pickupLocation": "Франківський район; Аквапарк «Пляж»",
+    "district": "frankivskyi",
+    "districtLabel": "Франківський район",
+    "meetupSpotId": "plyazh",
+    "meetupSpotName": "Аквапарк «Пляж»",
+    "lat": 49.80287,
+    "lng": 24.01002
+  },
+  {
+    "id": "bosch-pex-300-sander",
+    "name": "Ексцентрикова шліфмашина Bosch PEX 300",
+    "category": "power-tools",
+    "categoryLabel": "Електроінструменти",
+    "image": "assets/images/orbital-sander.webp",
+    "imageAlt": "Ексцентрикова шліфмашина Bosch PEX 300",
+    "pricePerDay": 240,
+    "deposit": 700,
+    "availability": "available",
+    "tags": [
+      "painting",
+      "wood"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для шліфування дерев’яних поверхонь і підготовки їх до фарбування чи лакування.",
+    "howToUse": "Встановіть абразив потрібної зернистості, під’єднайте пиловідведення та переміщуйте шліфмашину без надмірного натиску.",
+    "pickupLocation": "Сихівський район; ТРЦ King Cross Leopolis",
+    "district": "sykhivskyi",
+    "districtLabel": "Сихівський район",
+    "meetupSpotId": "king-cross",
+    "meetupSpotName": "ТРЦ King Cross Leopolis",
+    "lat": 49.7735,
+    "lng": 24.0125
+  },
+  {
+    "id": "bosch-universalchain-saw",
+    "name": "Ланцюгова електропила Bosch UniversalChain",
+    "category": "power-tools",
+    "categoryLabel": "Електроінструменти",
+    "image": "assets/images/chainsaw.webp",
+    "imageAlt": "Ланцюгова електропила Bosch UniversalChain",
+    "pricePerDay": 350,
+    "deposit": 1000,
+    "availability": "available",
+    "tags": [
+      "cleaning",
+      "wood"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для обрізання гілок і підготовки деревини в межах можливостей електропили.",
+    "howToUse": "Перед роботою перевірте натяг ланцюга та захист; дотримуйтеся інструкції й використовуйте засоби індивідуального захисту.",
+    "pickupLocation": "Шевченківський район; Ашан",
+    "district": "shevchenkivskyi",
+    "districtLabel": "Шевченківський район",
+    "meetupSpotId": "auchan",
+    "meetupSpotName": "Ашан",
+    "lat": 49.857130000000005,
+    "lng": 24.02128
+  },
+  {
+    "id": "bosch-gll-3-80-laser-level",
+    "name": "Лазерний нівелір Bosch GLL 3-80",
+    "category": "measuring-tools",
+    "categoryLabel": "Вимірювання",
+    "image": "assets/images/laser-level.webp",
+    "imageAlt": "Лазерний нівелір Bosch GLL 3-80",
+    "pricePerDay": 320,
+    "deposit": 1200,
+    "availability": "available",
+    "tags": [
+      "measuring",
+      "concrete",
+      "brick",
+      "wood"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для одночасної розмітки горизонтальних і вертикальних площин під час монтажу та ремонту.",
+    "howToUse": "Розмістіть прилад на стійкій основі, дочекайтеся вирівнювання та звірте комплектацію й живлення.",
+    "pickupLocation": "Залізничний район; ТЦ «Скриня»",
+    "district": "zaliznychnyi",
+    "districtLabel": "Залізничний район",
+    "meetupSpotId": "skrynya",
+    "meetupSpotName": "ТЦ «Скриня»",
+    "lat": 49.83557,
+    "lng": 23.99332
+  },
+  {
+    "id": "bosch-glm-50-c-laser-measure",
+    "name": "Лазерний далекомір Bosch GLM 50 C",
+    "category": "measuring-tools",
+    "categoryLabel": "Вимірювання",
+    "image": "assets/images/laser-meter.webp",
+    "imageAlt": "Лазерний далекомір Bosch GLM 50 C",
+    "pricePerDay": 180,
+    "deposit": 600,
+    "availability": "available",
+    "tags": [
+      "measuring"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для швидкого вимірювання відстаней і попереднього розрахунку площ приміщення.",
+    "howToUse": "Виберіть точку відліку, спрямуйте прилад на ціль і повторіть вимірювання для перевірки результату.",
+    "pickupLocation": "Личаківський район; ТЦ «Роксолана»",
+    "district": "lychakivskyi",
+    "districtLabel": "Личаківський район",
+    "meetupSpotId": "roksolana",
+    "meetupSpotName": "ТЦ «Роксолана»",
+    "lat": 49.8385,
+    "lng": 24.0338
+  },
+  {
+    "id": "bosch-truvo-wall-detector",
+    "name": "Детектор прихованої проводки Bosch Truvo",
+    "category": "measuring-tools",
+    "categoryLabel": "Вимірювання",
+    "image": "assets/images/wire-detector.webp",
+    "imageAlt": "Детектор прихованої проводки Bosch Truvo",
+    "pricePerDay": 150,
+    "deposit": 500,
+    "availability": "available",
+    "tags": [
+      "measuring",
+      "concrete",
+      "brick",
+      "wood"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для пошуку металу та проводки в стінах перед свердлінням.",
+    "howToUse": "Повільно проведіть детектором по поверхні та позначте сигнал; показання не замінюють перевірку фахівцем.",
+    "pickupLocation": "Галицький район; Львівський оперний театр",
+    "district": "halytskyi",
+    "districtLabel": "Галицький район",
+    "meetupSpotId": "opera-house",
+    "meetupSpotName": "Львівський оперний театр",
+    "lat": 49.84433,
+    "lng": 24.02638
+  },
+  {
+    "id": "karcher-k5-pressure-washer",
+    "name": "Мийка високого тиску Kärcher K5",
+    "category": "cleaning-garden",
+    "categoryLabel": "Прибирання і сад",
+    "image": "assets/images/tools/karcher-pressure-washer.webp",
+    "imageAlt": "Мийка високого тиску Kärcher K5",
+    "pricePerDay": 400,
+    "deposit": 1500,
+    "availability": "available",
+    "tags": [
+      "cleaning",
+      "yard"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для миття автомобіля, фасадів, терас і твердих зовнішніх поверхонь.",
+    "howToUse": "Під’єднайте воду до запуску, почніть із безпечної відстані та доберіть насадку під поверхню.",
+    "pickupLocation": "Франківський район; Сільпо / McDonald's",
+    "district": "frankivskyi",
+    "districtLabel": "Франківський район",
+    "meetupSpotId": "naukova-silpo-mcdonalds",
+    "meetupSpotName": "Сільпо / McDonald's",
+    "lat": 49.80007,
+    "lng": 23.99732
+  },
+  {
+    "id": "karcher-wd-3-vacuum",
+    "name": "Будівельний пилосос Kärcher WD 3",
+    "category": "cleaning-garden",
+    "categoryLabel": "Прибирання і сад",
+    "image": "assets/images/shop-vacuum.webp",
+    "imageAlt": "Будівельний пилосос Kärcher WD 3",
+    "pricePerDay": 280,
+    "deposit": 900,
+    "availability": "available",
+    "tags": [
+      "cleaning",
+      "demolition"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для збирання будівельного пилу та сухого сміття; режим вологого прибирання використовуйте лише згідно з інструкцією.",
+    "howToUse": "Перед запуском перевірте фільтр і контейнер; для води встановіть відповідну конфігурацію та не збирайте небезпечні речовини.",
+    "pickupLocation": "Сихівський район; ТЦ «Іскра»",
+    "district": "sykhivskyi",
+    "districtLabel": "Сихівський район",
+    "meetupSpotId": "iskra",
+    "meetupSpotName": "ТЦ «Іскра»",
+    "lat": 49.7865,
+    "lng": 24.0545
+  },
+  {
+    "id": "bosch-easygrasscut-trimmer",
+    "name": "Акумуляторний тример Bosch EasyGrassCut",
+    "category": "cleaning-garden",
+    "categoryLabel": "Прибирання і сад",
+    "image": "assets/images/grass-trimmer.webp",
+    "imageAlt": "Акумуляторний тример Bosch EasyGrassCut",
+    "pricePerDay": 250,
+    "deposit": 800,
+    "availability": "available",
+    "tags": [
+      "cleaning",
+      "yard"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для підрізання трави вздовж доріжок, огорож і в місцях, недоступних газонокосарці.",
+    "howToUse": "Перевірте заряд акумулятора й захисний кожух; приберіть каміння з ділянки та тримайте людей на безпечній відстані.",
+    "pickupLocation": "Шевченківський район; ТРЦ Spartak",
+    "district": "shevchenkivskyi",
+    "districtLabel": "Шевченківський район",
+    "meetupSpotId": "spartak",
+    "meetupSpotName": "ТРЦ Spartak",
+    "lat": 49.87243,
+    "lng": 24.03468
+  },
+  {
+    "id": "bosch-pfs-3000-paint-sprayer",
+    "name": "Електричний фарбопульт Bosch PFS 3000-2",
+    "category": "finishing",
+    "categoryLabel": "Фарбування та оздоблення",
+    "image": "assets/images/paint-sprayer.webp",
+    "imageAlt": "Електричний фарбопульт Bosch PFS 3000-2",
+    "pricePerDay": 300,
+    "deposit": 900,
+    "availability": "available",
+    "tags": [
+      "painting",
+      "wood"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для рівномірного нанесення сумісної фарби на стіни, меблі та інші поверхні.",
+    "howToUse": "Перевірте сумісність і в’язкість фарби, спершу зробіть пробне нанесення та захистіть навколишні поверхні.",
+    "pickupLocation": "Залізничний район; Головний залізничний вокзал",
+    "district": "zaliznychnyi",
+    "districtLabel": "Залізничний район",
+    "meetupSpotId": "lviv-railway",
+    "meetupSpotName": "Головний залізничний вокзал",
+    "lat": 49.839569999999995,
+    "lng": 23.99432
+  },
+  {
+    "id": "einhell-mortar-mixer",
+    "name": "Будівельний міксер Einhell",
+    "category": "finishing",
+    "categoryLabel": "Фарбування та оздоблення",
+    "image": "assets/images/paint-mixer.webp",
+    "imageAlt": "Будівельний міксер Einhell",
+    "pricePerDay": 220,
+    "deposit": 700,
+    "availability": "available",
+    "tags": [
+      "demolition",
+      "concrete",
+      "brick"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для перемішування розчинів і будівельних сумішей у відповідній ємності.",
+    "howToUse": "Закріпіть насадку, додавайте суміш за інструкцією та починайте змішування на низькій швидкості.",
+    "pickupLocation": "Личаківський район; Личаківський парк / вул. Личаківська, 152",
+    "district": "lychakivskyi",
+    "districtLabel": "Личаківський район",
+    "meetupSpotId": "lychakiv-park",
+    "meetupSpotName": "Личаківський парк / вул. Личаківська, 152",
+    "lat": 49.8321,
+    "lng": 24.0634
+  },
+  {
+    "id": "aluminium-step-ladder-5",
+    "name": "Алюмінієва драбина-стрем'янка, 5 сходинок",
+    "category": "finishing",
+    "categoryLabel": "Фарбування та оздоблення",
+    "image": "assets/images/stepladder.webp",
+    "imageAlt": "Алюмінієва драбина-стрем'янка, 5 сходинок",
+    "pricePerDay": 150,
+    "deposit": 500,
+    "availability": "available",
+    "tags": [
+      "painting"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для робіт на висоті під час ремонту, фарбування та монтажу в приміщенні.",
+    "howToUse": "Розкладіть драбину на рівній поверхні, перевірте фіксатори й не ставайте на верхні сходинки.",
+    "pickupLocation": "Галицький район; Пам’ятник Данилу Галицькому",
+    "district": "halytskyi",
+    "districtLabel": "Галицький район",
+    "meetupSpotId": "danilo-monument",
+    "meetupSpotName": "Пам’ятник Данилу Галицькому",
+    "lat": 49.83983,
+    "lng": 24.03168
+  },
+  {
+    "id": "karcher-sc-3-steam-cleaner",
+    "name": "Пароочисник Kärcher SC 3 EasyFix",
+    "category": "cleaning-garden",
+    "categoryLabel": "Прибирання і сад",
+    "image": "assets/images/steam-cleaner.webp",
+    "imageAlt": "Пароочисник Kärcher SC 3 EasyFix",
+    "pricePerDay": 260,
+    "deposit": 800,
+    "availability": "available",
+    "tags": [
+      "cleaning",
+      "bathroom"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для очищення твердих поверхонь парою, зокрема плитки та сантехніки, якщо матеріал сумісний.",
+    "howToUse": "Перевірте стійкість покриття до пари, використовуйте потрібну насадку та дочекайтеся охолодження перед обслуговуванням.",
+    "pickupLocation": "Франківський район; ТРЦ Victoria Gardens",
+    "district": "frankivskyi",
+    "districtLabel": "Франківський район",
+    "meetupSpotId": "victoria-gardens",
+    "meetupSpotName": "ТРЦ Victoria Gardens",
+    "lat": 49.807269999999995,
+    "lng": 23.97842
+  },
+  {
+    "id": "xiaomi-mi-smart-projector",
+    "name": "Портативний FullHD-проєктор Xiaomi Mi Smart",
+    "category": "home-events",
+    "categoryLabel": "Для свят і побуту",
+    "image": "assets/images/mini-projector.webp",
+    "imageAlt": "Портативний FullHD-проєктор Xiaomi Mi Smart",
+    "pricePerDay": 350,
+    "deposit": 1500,
+    "availability": "available",
+    "tags": [
+      "other",
+      "measuring"
+    ],
+    "rentalOptions": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "options": [
+      {
+        "id": "basic",
+        "label": "Базова комплектація (+0 ₴/доба)",
+        "pricePerDay": 0
+      },
+      {
+        "id": "consumables",
+        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
+        "pricePerDay": 50
+      },
+      {
+        "id": "full",
+        "label": "Повний комплект (+90 ₴/доба)",
+        "pricePerDay": 90
+      }
+    ],
+    "description": "Для домашнього перегляду відео та презентацій на сумісній рівній поверхні.",
+    "howToUse": "Поставте проєктор на стійку основу, забезпечте вентиляцію й під’єднайте джерело сигналу відповідним кабелем або бездротово.",
+    "pickupLocation": "Сихівський район; ТРЦ «Шувар»",
+    "district": "sykhivskyi",
+    "districtLabel": "Сихівський район",
+    "meetupSpotId": "shuwar",
+    "meetupSpotName": "ТРЦ «Шувар»",
+    "lat": 49.7937,
+    "lng": 24.0478
+  }
+]

@@ -1,18 +1,79 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const storageKey = "neighborCraftState";
-  const kitNames = {
-    basic: "Тільки перфоратор",
-    drills: "+ набір свердел",
-    full: "+ набір свердел і пилозбірник",
+export async function init(root) {
+  const bookingForm = root.querySelector(
+    '[data-booking-form][data-booking-destination="feedback"]',
+  );
+  const feedbackForm = root.querySelector("[data-feedback-form]");
+  if (
+    !(bookingForm instanceof HTMLFormElement) ||
+    !(feedbackForm instanceof HTMLFormElement)
+  ) {
+    return;
+  }
+
+  const fromInput = bookingForm.querySelector("[data-date-from]");
+  const toInput = bookingForm.querySelector("[data-date-to]");
+  const toolSelect = bookingForm.querySelector("[data-tool-select]");
+  const bookingSummary = root.querySelector("[data-booking-summary]");
+  const summaryPrompt = root.querySelector("[data-booking-prompt]");
+  const promptReturn = root.querySelector("[data-booking-return]");
+  const bookingTab = root.querySelector('[data-mode-tab="booking"]');
+  const questionTab = root.querySelector('[data-mode-tab="question"]');
+  const messageInput = feedbackForm.querySelector('[name="message"]');
+  const nameInput = feedbackForm.querySelector('[name="name"]');
+  const phoneInput = feedbackForm.querySelector('[name="phone"]');
+  const emailInput = feedbackForm.querySelector('[name="email"]');
+  const consentInput = feedbackForm.querySelector('[name="consent"]');
+  const submitButton = feedbackForm.querySelector('button[type="submit"]');
+  const bookingPreview = root.querySelector("[data-booking-tool-preview]");
+  const summaryFields = {
+    dates: root.querySelector("[data-summary-dates]"),
+    days: root.querySelector("[data-summary-days]"),
+    tool: root.querySelector("[data-summary-tool]"),
+    delivery: root.querySelector("[data-summary-delivery]"),
+    insurance: root.querySelector("[data-summary-insurance]"),
+    total: root.querySelector("[data-summary-total]"),
+    price: root.querySelector("[data-booking-price-summary]"),
   };
-  const defaultState = {
+
+  if (
+    !(fromInput instanceof HTMLInputElement) ||
+    !(toInput instanceof HTMLInputElement) ||
+    !(toolSelect instanceof HTMLSelectElement) ||
+    !(bookingSummary instanceof HTMLElement) ||
+    !(summaryPrompt instanceof HTMLElement) ||
+    !(promptReturn instanceof HTMLButtonElement) ||
+    !(bookingTab instanceof HTMLButtonElement) ||
+    !(questionTab instanceof HTMLButtonElement) ||
+    !(messageInput instanceof HTMLTextAreaElement) ||
+    !(nameInput instanceof HTMLInputElement) ||
+    !(phoneInput instanceof HTMLInputElement) ||
+    !(emailInput instanceof HTMLInputElement) ||
+    !(consentInput instanceof HTMLInputElement) ||
+    !(submitButton instanceof HTMLButtonElement) ||
+    Object.values(summaryFields).some(
+      (field) => !(field instanceof HTMLElement),
+    )
+  ) {
+    return;
+  }
+
+  const storageKey = "neighborCraftState";
+  const utils = window.NeighborCraftUtils;
+  if (!utils) return;
+
+  const state = {
     dateFrom: "",
     dateTo: "",
-    rentDays: 0,
-    kitType: "basic",
-    delivery: false,
-    insurance: false,
-    totalPrice: 0,
+    toolId: "",
+    toolName: "",
+    pricePerDay: null,
+    deposit: null,
+    rentalOption: "",
+    rentDays: null,
+    rentFrom: "",
+    rentTo: "",
+    totalPrice: null,
+    rentalEstimate: null,
     name: "",
     phone: "+380 ",
     email: "",
@@ -20,69 +81,11 @@ document.addEventListener("DOMContentLoaded", () => {
     consent: false,
     mode: "booking",
   };
-  const state = { ...defaultState };
-  const { addDays, formatDate, formatPrice, getTodayValue } =
-    window.NeighborCraftUtils;
-  let pendingSave;
-
-  const bookingForm = getElement("booking-form", HTMLFormElement);
-  const calcForm = getElement("calc-form", HTMLFormElement);
-  const feedbackForm = getElement("feedback-form", HTMLFormElement);
-  const fromInput = getElement("date-from", HTMLInputElement);
-  const toInput = getElement("date-to", HTMLInputElement);
-  const bookingKit = getElement("booking-kit-type", HTMLSelectElement);
-  const daysInput = getElement("rent-days", HTMLInputElement);
-  const calcKit = getElement("kit-type", HTMLSelectElement);
-  const deliveryInput = getElement("delivery-opt", HTMLInputElement);
-  const insuranceInput = getElement("insurance-opt", HTMLInputElement);
-  const nameInput = getElement("name", HTMLInputElement);
-  const phoneInput = getElement("phone", HTMLInputElement);
-  const emailInput = getElement("email", HTMLInputElement);
-  const messageInput = getElement("message", HTMLTextAreaElement);
-  const consentInput = getElement("consent", HTMLInputElement);
-  const bookingTab = getElement("booking-mode-tab", HTMLButtonElement);
-  const questionTab = getElement("question-mode-tab", HTMLButtonElement);
-  const summaryPanel = getElement("booking-summary", HTMLElement);
-  const summaryPrompt = getElement("booking-summary-prompt", HTMLElement);
-  const messageRequiredMark = getElement(
-    "message-required-mark",
-    HTMLElement,
-  );
-  const messageOptionalMark = getElement(
-    "message-optional-mark",
-    HTMLElement,
-  );
-  const summaryFields = {
-    dates: getElement("summary-dates", HTMLElement),
-    days: getElement("summary-days", HTMLElement),
-    kit: getElement("summary-kit", HTMLElement),
-    delivery: getElement("summary-delivery", HTMLElement),
-    insurance: getElement("summary-insurance", HTMLElement),
-    total: getElement("summary-total", HTMLElement),
-    price: getElement("booking-price-summary", HTMLElement),
-  };
-  const checkoutButton = getElement("proceed-to-checkout", HTMLButtonElement);
-  const returnButton = getElement("return-to-booking", HTMLButtonElement);
-  const submitButton = getElement(
-    "feedback-form",
-    HTMLFormElement,
-  ).querySelector('button[type="submit"]');
-  if (!(submitButton instanceof HTMLButtonElement)) {
-    throw new Error('Не знайдено кнопку відправлення "#feedback-form".');
-  }
-
-  function getElement(id, ElementType) {
-    const element = document.getElementById(id);
-    if (!(element instanceof ElementType)) {
-      throw new Error(`Не знайдено обов'язковий елемент "#${id}".`);
-    }
-    return element;
-  }
 
   function readStoredState() {
     let storedValue;
     try {
-      storedValue = localStorage.getItem(storageKey);
+      storedValue = window.localStorage.getItem(storageKey);
     } catch (error) {
       console.error("Не вдалося прочитати стан NeighborCraft із localStorage.", error);
       return;
@@ -97,18 +100,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
       state.dateFrom = typeof saved.dateFrom === "string" ? saved.dateFrom : "";
       state.dateTo = typeof saved.dateTo === "string" ? saved.dateTo : "";
-      state.rentDays =
-        Number.isInteger(saved.rentDays) && saved.rentDays >= 1 && saved.rentDays <= 30
-          ? saved.rentDays
-          : 0;
-      state.kitType = Object.prototype.hasOwnProperty.call(
-        kitNames,
-        saved.kitType,
-      )
-        ? saved.kitType
-        : "basic";
-      state.delivery = saved.delivery === true;
-      state.insurance = saved.insurance === true;
+      state.toolId = typeof saved.toolId === "string" ? saved.toolId : "";
+      state.toolName = typeof saved.toolName === "string" ? saved.toolName : "";
+      state.pricePerDay = Number.isFinite(saved.pricePerDay) ? saved.pricePerDay : null;
+      state.deposit = Number.isFinite(saved.deposit) ? saved.deposit : null;
+      state.rentalOption = typeof saved.rentalOption === "string" ? saved.rentalOption : "";
+      state.rentDays = Number.isInteger(saved.rentDays) ? saved.rentDays : null;
+      state.rentFrom = typeof saved.rentFrom === "string" ? saved.rentFrom : "";
+      state.rentTo = typeof saved.rentTo === "string" ? saved.rentTo : "";
+      state.rentalEstimate =
+        saved.rentalEstimate &&
+        typeof saved.rentalEstimate === "object" &&
+        typeof saved.rentalEstimate.toolId === "string" &&
+        Number.isFinite(saved.rentalEstimate.total)
+          ? saved.rentalEstimate
+          : null;
       state.name = typeof saved.name === "string" ? saved.name : "";
       state.phone =
         typeof saved.phone === "string" && saved.phone
@@ -121,25 +127,22 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (error) {
       console.error("Збережений стан NeighborCraft пошкоджений.", error);
       try {
-        localStorage.removeItem(storageKey);
+        window.localStorage.removeItem(storageKey);
       } catch (removeError) {
-        console.error("Не вдалося видалити пошкоджений стан NeighborCraft.", removeError);
+        console.error(
+          "Не вдалося видалити пошкоджений стан NeighborCraft.",
+          removeError,
+        );
       }
     }
   }
 
   function saveState() {
-    window.clearTimeout(pendingSave);
     try {
-      localStorage.setItem(storageKey, JSON.stringify(state));
+      window.localStorage.setItem(storageKey, JSON.stringify(state));
     } catch (error) {
       console.error("Не вдалося зберегти стан NeighborCraft у localStorage.", error);
     }
-  }
-
-  function scheduleSave() {
-    window.clearTimeout(pendingSave);
-    pendingSave = window.setTimeout(saveState, 250);
   }
 
   function dateDifference(from, to) {
@@ -153,15 +156,19 @@ document.addEventListener("DOMContentLoaded", () => {
   function readFormState() {
     state.dateFrom = fromInput.value;
     state.dateTo = toInput.value;
-    state.rentDays = daysInput.value === "" ? 0 : Number(daysInput.value);
-    state.kitType = calcKit.value;
-    state.delivery = deliveryInput.checked;
-    state.insurance = insuranceInput.checked;
+    state.toolId = toolSelect.value;
+    const chosenTool = (window.neighborCraftTools ?? []).find((tool) => tool.id === state.toolId);
+    state.toolName = chosenTool?.name ?? state.toolName;
+    state.pricePerDay = chosenTool?.pricePerDay ?? null;
+    state.deposit = chosenTool?.deposit ?? null;
     state.name = nameInput.value;
     state.phone = phoneInput.value;
     state.email = emailInput.value;
     state.comment = messageInput.value;
     state.consent = consentInput.checked;
+    state.mode = bookingTab.getAttribute("aria-selected") === "true"
+      ? "booking"
+      : "question";
   }
 
   function renderSummary() {
@@ -170,165 +177,159 @@ document.addEventListener("DOMContentLoaded", () => {
       days !== null &&
       days >= 1 &&
       days <= 30 &&
-      state.dateFrom >= getTodayValue();
-    const daysForCalculation = validDateRange ? days : Number(daysInput.value);
-    const calculation =
-      Number.isInteger(daysForCalculation) && daysForCalculation >= 1
-        ? window.calculateRentalPrice(
-            daysForCalculation,
-            calcKit.value,
-            deliveryInput.checked,
-            insuranceInput.checked,
-          )
-        : null;
+      state.dateFrom >= utils.getTodayValue() &&
+      state.dateTo >= state.dateFrom;
+    const selectedTool = (window.neighborCraftTools ?? []).find(
+      (tool) => tool.id === state.toolId,
+    );
+    state.toolName = state.rentalEstimate?.toolName || selectedTool?.name || state.toolName;
+    if (bookingPreview instanceof HTMLImageElement) {
+      bookingPreview.src = selectedTool?.image ?? "assets/images/tool-placeholder.svg";
+      bookingPreview.alt = selectedTool?.imageAlt ?? "Попередній перегляд обраного інструмента";
+      bookingPreview.onerror = () => { bookingPreview.onerror = null; bookingPreview.src = "assets/images/tool-placeholder.svg"; };
+    }
+    state.pricePerDay = selectedTool?.pricePerDay ?? state.pricePerDay;
+    state.deposit = state.rentalEstimate?.deposit ?? selectedTool?.deposit ?? state.deposit;
+    state.rentalOption = state.rentalEstimate?.option ?? state.rentalOption;
+    state.rentDays = state.rentalEstimate?.days ?? state.rentDays;
+    state.totalPrice = state.rentalEstimate?.total ?? (
+      selectedTool?.pricePerDay !== null &&
+      selectedTool?.pricePerDay !== undefined &&
+      validDateRange
+        ? selectedTool.pricePerDay * days
+        : null
+    );
 
     summaryFields.dates.textContent = validDateRange
-      ? `${formatDate(state.dateFrom)} — ${formatDate(state.dateTo)}`
+      ? `${utils.formatDate(state.dateFrom)} — ${utils.formatDate(state.dateTo)}`
       : "Не обрано";
     summaryFields.days.textContent = validDateRange
       ? `${days} ${getDayWord(days)}`
       : "Не обрано";
-    summaryFields.kit.textContent =
-      kitNames[state.kitType] ?? kitNames.basic;
-    summaryFields.delivery.textContent = state.delivery ? "Так" : "Ні";
-    summaryFields.insurance.textContent = state.insurance ? "Так" : "Ні";
-    summaryFields.total.textContent = calculation
-      ? formatPrice(calculation.total)
-      : "—";
-    summaryPrompt.classList.toggle("hidden", validDateRange);
+    summaryFields.tool.textContent = state.toolName || "Не обрано";
+    summaryFields.delivery.textContent = state.rentalEstimate
+      ? (state.rentalEstimate.delivery ? "Доставка: 150 ₴" : "Самопередача")
+      : "Потрібно узгодити";
+    summaryFields.insurance.textContent = state.rentalEstimate
+      ? (state.rentalEstimate.insurance
+          ? `Страхування: ${utils.formatPrice(state.rentalEstimate.insurance)}`
+          : "Без страхування")
+      : "Не розраховується";
+    summaryFields.total.textContent =
+      state.totalPrice === null ? "Уточнюється" : utils.formatPrice(state.totalPrice);
 
-    summaryFields.price.textContent = calculation
-      ? `Разом: ${formatPrice(calculation.total)} (${daysForCalculation} ${getDayWord(daysForCalculation)}) + 1 000 ₴ застава`
-      : "Оберіть дати оренди, щоб побачити підсумок.";
-    state.totalPrice = calculation ? calculation.total : 0;
+    const hasBookingDetails = validDateRange && Boolean(selectedTool);
+    const validBooking = hasBookingDetails && state.mode === "booking";
+    bookingSummary.classList.toggle("hidden", !validBooking);
+    summaryPrompt.classList.toggle(
+      "hidden",
+      state.mode !== "booking" || hasBookingDetails,
+    );
+    summaryFields.price.textContent =
+      state.mode !== "booking"
+        ? "Оберіть інструмент і коректний термін оренди."
+        : !selectedTool
+          ? "Оберіть інструмент для перегляду ціни."
+          : selectedTool.pricePerDay === null
+            ? "Ціна цього інструмента не підтверджена. Узгодьте її з власником."
+            : !validDateRange
+              ? `Ціна: ${utils.formatPrice(selectedTool.pricePerDay)} / доба. Оберіть дати для підсумку.`
+              : state.totalPrice === null
+                ? "Ціна цього інструмента не підтверджена. Узгодьте її з власником."
+                : `Попередньо: ${utils.formatPrice(state.totalPrice)} за ${days} ${getDayWord(days)}.`;
   }
 
   function getDayWord(days) {
     const lastTwoDigits = days % 100;
     const lastDigit = days % 10;
     if (lastTwoDigits >= 11 && lastTwoDigits <= 14) return "діб";
-    if (lastDigit === 1) return "доба";
+    if (lastDigit === 1) return "добу";
     if (lastDigit >= 2 && lastDigit <= 4) return "доби";
     return "діб";
   }
 
   function setMode(mode, persist = true) {
     state.mode = mode;
-    const bookingMode = mode === "booking";
-    bookingTab.setAttribute("aria-selected", String(bookingMode));
-    bookingTab.tabIndex = bookingMode ? 0 : -1;
-    questionTab.setAttribute("aria-selected", String(!bookingMode));
-    questionTab.tabIndex = bookingMode ? -1 : 0;
-    bookingTab.classList.toggle("bg-white", bookingMode);
-    bookingTab.classList.toggle("shadow-sm", bookingMode);
-    bookingTab.classList.toggle("text-[#121212]", bookingMode);
-    bookingTab.classList.toggle("text-[#595959]", !bookingMode);
-    questionTab.classList.toggle("bg-white", !bookingMode);
-    questionTab.classList.toggle("shadow-sm", !bookingMode);
-    questionTab.classList.toggle("text-[#121212]", !bookingMode);
-    questionTab.classList.toggle("text-[#595959]", bookingMode);
-    summaryPanel.classList.toggle("hidden", !bookingMode);
-    messageInput.required = !bookingMode;
-    messageRequiredMark.classList.toggle("hidden", bookingMode);
-    messageOptionalMark.classList.toggle("hidden", !bookingMode);
-    submitButton.textContent = bookingMode
+    const isBooking = mode === "booking";
+    bookingTab.setAttribute("aria-selected", String(isBooking));
+    bookingTab.tabIndex = isBooking ? 0 : -1;
+    questionTab.setAttribute("aria-selected", String(!isBooking));
+    questionTab.tabIndex = isBooking ? -1 : 0;
+    bookingTab.classList.toggle("bg-white", isBooking);
+    bookingTab.classList.toggle("shadow-sm", isBooking);
+    bookingTab.classList.toggle("text-[#121212]", isBooking);
+    bookingTab.classList.toggle("text-[#595959]", !isBooking);
+    questionTab.classList.toggle("bg-white", !isBooking);
+    questionTab.classList.toggle("shadow-sm", !isBooking);
+    questionTab.classList.toggle("text-[#121212]", !isBooking);
+    questionTab.classList.toggle("text-[#595959]", isBooking);
+    messageInput.required = !isBooking;
+    const requiredMark = root.querySelector("[data-message-required]");
+    const optionalMark = root.querySelector("[data-message-optional]");
+    requiredMark?.classList.toggle("hidden", isBooking);
+    optionalMark?.classList.toggle("hidden", !isBooking);
+    submitButton.textContent = isBooking
       ? "Підтвердити бронювання"
       : "Надіслати повідомлення";
     if (messageInput.getAttribute("aria-invalid") === "true") {
       window.validateFeedbackMessage?.();
     }
+    renderSummary();
     if (persist) saveState();
   }
 
   function restoreFormValues() {
+    const params = new URLSearchParams(window.location.search);
+    state.dateFrom = params.get("dateFrom") || params.get("from") || state.rentFrom || state.dateFrom;
+    state.dateTo = params.get("dateTo") || params.get("to") || state.rentTo || state.dateTo;
+    state.toolId = params.get("tool") || state.toolId;
+    const rentalDays = Number(params.get("days"));
+    if (Number.isInteger(rentalDays) && rentalDays > 0) state.rentDays = rentalDays;
     fromInput.value = state.dateFrom;
     toInput.value = state.dateTo;
-    bookingKit.value = state.kitType;
-    calcKit.value = state.kitType;
-    daysInput.value = String(state.rentDays || "");
-    deliveryInput.checked = state.delivery;
-    insuranceInput.checked = state.insurance;
+    toolSelect.value = state.toolId;
     nameInput.value = state.name;
     phoneInput.value = state.phone;
     emailInput.value = state.email;
     messageInput.value = state.comment;
     consentInput.checked = state.consent;
-
-    const daysFromDates = dateDifference(state.dateFrom, state.dateTo);
-    if (daysFromDates !== null && daysFromDates >= 1) {
-      daysInput.value = String(daysFromDates);
-    }
-
-    toInput.min = fromInput.value ? addDays(fromInput.value, 1) : "";
+    toInput.min = fromInput.value ? utils.addDays(fromInput.value, 1) : "";
     setMode(state.mode, false);
     readFormState();
-    window.updateRentalCalculator();
     renderSummary();
   }
 
-  function syncFromDates() {
-    const days = dateDifference(fromInput.value, toInput.value);
-    daysInput.value = days === null ? "" : String(days);
-    delete daysInput.dataset.validationMessage;
-  }
-
-  function syncToDate() {
-    const days = Number(daysInput.value);
-    if (!fromInput.value) return;
-    toInput.min = addDays(fromInput.value, 1);
-    toInput.value =
-      Number.isInteger(days) && days >= 1 && days <= 30
-        ? addDays(fromInput.value, days)
-        : "";
-  }
-
-  function handleInput(event) {
-    if (event.target === daysInput) {
-      syncToDate();
-      readFormState();
-      renderSummary();
-      window.updateRentalCalculator();
-    } else {
-      readFormState();
-    }
-    scheduleSave();
-  }
-
-  function handleChange(event) {
-    let updatePrices = false;
-    if (event.target === fromInput || event.target === toInput) {
-      syncFromDates();
-      updatePrices = true;
-    } else if (event.target === bookingKit) {
-      calcKit.value = bookingKit.value;
-      updatePrices = true;
-    } else if (event.target === calcKit) {
-      bookingKit.value = calcKit.value;
-      updatePrices = true;
-    } else if (event.target === deliveryInput || event.target === insuranceInput) {
-      updatePrices = true;
-    }
+  function handleChange() {
     readFormState();
-    if (updatePrices) {
-      renderSummary();
-      window.updateRentalCalculator();
-    }
+    renderSummary();
     saveState();
   }
 
-  daysInput.addEventListener("input", handleInput);
-  for (const input of [nameInput, phoneInput, emailInput, messageInput]) {
-    input.addEventListener("input", handleInput);
+  for (const input of bookingForm.querySelectorAll("input, select")) {
+    input.addEventListener("change", handleChange);
+    input.addEventListener("input", handleChange);
   }
-  for (const input of [
-    fromInput,
-    toInput,
-    bookingKit,
-    calcKit,
-    deliveryInput,
-    insuranceInput,
-    consentInput,
-  ]) {
+
+  window.addEventListener("neighborcraft:rental-handoff", (event) => {
+    const estimate = event.detail;
+    if (!estimate || typeof estimate !== "object") return;
+    state.rentalEstimate = estimate;
+    state.toolId = estimate.toolId || state.toolId;
+    state.toolName = estimate.toolName || state.toolName;
+    state.pricePerDay = Number.isFinite(estimate.pricePerDay) ? estimate.pricePerDay : state.pricePerDay;
+    state.deposit = Number.isFinite(estimate.deposit) ? estimate.deposit : state.deposit;
+    state.rentalOption = estimate.option || state.rentalOption;
+    state.rentDays = Number.isInteger(estimate.days) ? estimate.days : state.rentDays;
+    state.totalPrice = Number.isFinite(estimate.total) ? estimate.total : state.totalPrice;
+    toolSelect.value = state.toolId;
+    saveState();
+    renderSummary();
+  });
+  for (const input of feedbackForm.querySelectorAll("input, textarea")) {
+    input.addEventListener("input", () => {
+      readFormState();
+      saveState();
+    });
     input.addEventListener("change", handleChange);
   }
 
@@ -339,9 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
     [questionTab, "question"],
   ]) {
     tab.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
-        return;
-      }
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
       event.preventDefault();
       const nextMode =
         event.key === "Home"
@@ -356,25 +355,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  checkoutButton.addEventListener("click", () => {
-    const days = Number(daysInput.value);
-    if (!Number.isInteger(days) || days < 1 || days > 30) {
-      daysInput.dataset.validationMessage =
-        daysInput.value.trim() === ""
-          ? "Вкажіть кількість діб від 1 до 30."
-          : "Вкажіть ціле число діб від 1 до 30.";
-      window.updateRentalCalculator();
-      daysInput.focus();
-      return;
-    }
-    document.getElementById("feedback")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  });
-
-  returnButton.addEventListener("click", () => {
-    document.getElementById("booking")?.scrollIntoView({
+  promptReturn.addEventListener("click", () => {
+    bookingForm.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
@@ -383,36 +365,60 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.neighborCraftState = state;
   window.resetNeighborCraftState = () => {
-    window.clearTimeout(pendingSave);
-    Object.assign(state, defaultState);
     bookingForm.reset();
-    calcForm.reset();
     feedbackForm.reset();
+    Object.assign(state, {
+      dateFrom: "",
+      dateTo: "",
+      toolId: "",
+      toolName: "",
+      totalPrice: null,
+      pricePerDay: null,
+      deposit: null,
+      rentalOption: "",
+      rentDays: null,
+      rentFrom: "",
+      rentTo: "",
+      rentalEstimate: null,
+      name: "",
+      phone: "+380 ",
+      email: "",
+      comment: "",
+      consent: false,
+      mode: "booking",
+    });
     try {
-      localStorage.removeItem(storageKey);
+      window.localStorage.removeItem(storageKey);
     } catch (error) {
       console.error("Не вдалося видалити стан NeighborCraft із localStorage.", error);
     }
     fromInput.value = "";
     toInput.value = "";
+    toolSelect.value = "";
     toInput.min = "";
-    daysInput.value = "";
-    bookingKit.value = defaultState.kitType;
-    calcKit.value = defaultState.kitType;
-    deliveryInput.checked = false;
-    insuranceInput.checked = false;
-    nameInput.value = "";
     phoneInput.value = "+380 ";
-    emailInput.value = "";
-    messageInput.value = "";
-    consentInput.checked = false;
     setMode("booking", false);
-    window.updateRentalCalculator();
-    document.dispatchEvent(new Event("neighborcraft:reset"));
-    readFormState();
+    root.dispatchEvent(new Event("neighborcraft:reset"));
     renderSummary();
   };
 
   readStoredState();
+  if (window.neighborCraftToolsReady) {
+    await window.neighborCraftToolsReady;
+  }
   restoreFormValues();
-});
+  const handoff = root.querySelector("[data-rental-handoff]");
+  if (handoff instanceof HTMLElement && state.rentalEstimate) {
+    const title = document.createElement("h2");
+    title.className = "font-bold text-[#176B3A]";
+    title.textContent = "Розрахунок передано до оформлення";
+    const detail = document.createElement("p");
+    detail.className = "mt-2 text-sm";
+    const optionText = state.rentalEstimate.option ? ` · ${state.rentalEstimate.option}` : "";
+    detail.textContent = `${state.rentalEstimate.toolName}${optionText} · ${state.rentalEstimate.days} діб · орієнтовно ${utils.formatPrice(state.rentalEstimate.total)}. Застава ${utils.formatPrice(state.rentalEstimate.deposit)} повертається за погодженими умовами.`;
+    handoff.replaceChildren(title, detail);
+    handoff.classList.remove("hidden");
+  }
+}
+
+init(document);

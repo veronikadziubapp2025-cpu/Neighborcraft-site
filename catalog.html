@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="uk" class="scroll-smooth motion-reduce:scroll-auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Каталог NeighborCraft: фільтруйте інструменти за категорією, ціною та наявністю й обирайте потрібне обладнання." />
+  <meta name="theme-color" content="#121212" />
+  <title>Каталог інструментів для оренди — NeighborCraft</title>
+  <link rel="canonical" href="https://advanced-landing-page-vcraft2.vercel.app/catalog.html" />
+  <meta property="og:title" content="Каталог інструментів для оренди — NeighborCraft" />
+  <meta property="og:description" content="Каталог NeighborCraft: фільтруйте інструменти за категорією, ціною та наявністю й обирайте потрібне обладнання." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://advanced-landing-page-vcraft2.vercel.app/catalog.html" />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+  <link rel="stylesheet" href="assets/css/output.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body
+    id="top"
+    class="min-h-screen bg-[#F4F3EE] font-sans text-[#121212] antialiased"
+  >
+    <a href="#main-content" class="sr-only min-h-[44px] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:items-center focus:rounded-lg focus:bg-white focus:p-3 focus:text-[#121212] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#121212] focus-visible:ring-offset-2">Перейти до основного вмісту</a>
+<header class="sticky top-0 z-50 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6 lg:px-8">
+    <a href="index.html#top" class="inline-flex min-h-[44px] min-w-0 items-center rounded-lg text-lg font-extrabold tracking-tight" aria-label="NeighborCraft &#8212; &#1085;&#1072; &#1075;&#1086;&#1083;&#1086;&#1074;&#1085;&#1091;"><span class="mr-2 inline-block h-3 w-3 rounded-full bg-[#00E676]" aria-hidden="true"></span>NeighborCraft</a>
+    <nav class="site-nav site-nav-desktop order-2 hidden w-full items-center justify-center gap-2 text-sm font-medium" aria-label="&#1043;&#1086;&#1083;&#1086;&#1074;&#1085;&#1072; &#1085;&#1072;&#1074;&#1110;&#1075;&#1072;&#1094;&#1110;&#1103;">
+          <a href="index.html" class="py-3" data-tooltip="&#1057;&#1090;&#1072;&#1088;&#1090;&#1086;&#1074;&#1072; &#1089;&#1090;&#1086;&#1088;&#1110;&#1085;&#1082;&#1072; &#1079; &#1074;&#1080;&#1073;&#1086;&#1088;&#1086;&#1084; &#1089;&#1094;&#1077;&#1085;&#1072;&#1088;&#1110;&#1102; &#1090;&#1072; &#1096;&#1074;&#1080;&#1076;&#1082;&#1080;&#1084; &#1087;&#1086;&#1096;&#1091;&#1082;&#1086;&#1084;">&#1043;&#1086;&#1083;&#1086;&#1074;&#1085;&#1072;</a>
+          <a href="catalog.html" aria-current="page" class="py-3" data-tooltip="&#1059;&#1089;&#1110; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090;&#1080; &#1079; &#1094;&#1110;&#1085;&#1072;&#1084;&#1080;, &#1092;&#1110;&#1083;&#1100;&#1090;&#1088;&#1072;&#1084;&#1080; &#1090;&#1072; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1082;&#1094;&#1110;&#1103;&#1084;&#1080;">&#1050;&#1072;&#1090;&#1072;&#1083;&#1086;&#1075;</a>
+          <a href="quiz.html" class="py-3" data-tooltip="&#1058;&#1077;&#1089;&#1090; &#1110;&#1079; 8 &#1087;&#1080;&#1090;&#1072;&#1085;&#1100;, &#1103;&#1082;&#1097;&#1086; &#1085;&#1077; &#1079;&#1085;&#1072;&#1108;&#1090;&#1077;, &#1103;&#1082;&#1080;&#1081; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090; &#1086;&#1073;&#1088;&#1072;&#1090;&#1080;">&#1055;&#1110;&#1076;&#1073;&#1110;&#1088; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090;&#1072;</a>
+          <a href="booking.html" class="py-3" data-tooltip="&#1054;&#1085;&#1083;&#1072;&#1081;&#1085;-&#1086;&#1092;&#1086;&#1088;&#1084;&#1083;&#1077;&#1085;&#1085;&#1103; &#1086;&#1088;&#1077;&#1085;&#1076;&#1080;, &#1074;&#1080;&#1073;&#1110;&#1088; &#1076;&#1072;&#1090; &#1090;&#1072; &#1088;&#1086;&#1079;&#1088;&#1072;&#1093;&#1091;&#1085;&#1086;&#1082; &#1095;&#1077;&#1082;&#1072;">&#1047;&#1072;&#1073;&#1088;&#1086;&#1085;&#1102;&#1074;&#1072;&#1090;&#1080;</a>
+          <a href="for-owners.html" class="py-3" data-tooltip="&#1044;&#1086;&#1076;&#1072;&#1090;&#1080; &#1074;&#1083;&#1072;&#1089;&#1085;&#1080;&#1081; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090; &#1091; &#1082;&#1072;&#1090;&#1072;&#1083;&#1086;&#1075; &#1090;&#1072; &#1087;&#1086;&#1088;&#1072;&#1093;&#1091;&#1074;&#1072;&#1090;&#1080; &#1076;&#1086;&#1093;&#1110;&#1076;">&#1047;&#1076;&#1072;&#1090;&#1080; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090;</a>
+          <a href="about.html" class="py-3" data-tooltip="&#1055;&#1088;&#1072;&#1074;&#1080;&#1083;&#1072; &#1073;&#1077;&#1079;&#1087;&#1077;&#1095;&#1085;&#1086;&#1111; &#1079;&#1072;&#1089;&#1090;&#1072;&#1074;&#1080; Escrow, &#1074;&#1110;&#1076;&#1075;&#1091;&#1082;&#1080; &#1090;&#1072; &#1084;&#1072;&#1087;&#1072; &#1051;&#1100;&#1074;&#1086;&#1074;&#1072;">&#1055;&#1088;&#1086; &#1085;&#1072;&#1089; &#1110; &#1082;&#1086;&#1085;&#1090;&#1072;&#1082;&#1090;&#1080;</a>
+    </nav>
+    <div class="order-3 ml-auto flex items-center gap-2"><button type="button" data-theme-toggle aria-label="&#1059;&#1074;&#1110;&#1084;&#1082;&#1085;&#1091;&#1090;&#1080; &#1090;&#1077;&#1084;&#1085;&#1091; &#1090;&#1077;&#1084;&#1091;" aria-pressed="false" class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-gray-200 text-lg"><span data-theme-icon aria-hidden="true">&#9789;</span></button></div>
+    <details class="site-mobile-menu order-3 relative ml-1"><summary class="inline-flex min-h-[44px] min-w-[44px] cursor-pointer list-none items-center justify-center rounded-xl border border-gray-200" aria-label="&#1042;&#1110;&#1076;&#1082;&#1088;&#1080;&#1090;&#1080; &#1084;&#1077;&#1085;&#1102;"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" /></svg></summary><nav class="site-nav absolute right-0 top-14 z-50 grid w-64 max-w-[calc(100vw-2rem)] gap-1 rounded-2xl border border-[#E5E7EB] bg-white p-3 shadow-lg" aria-label="&#1052;&#1086;&#1073;&#1110;&#1083;&#1100;&#1085;&#1072; &#1085;&#1072;&#1074;&#1110;&#1075;&#1072;&#1094;&#1110;&#1103;">
+          <a href="index.html" class="py-3" data-tooltip="&#1057;&#1090;&#1072;&#1088;&#1090;&#1086;&#1074;&#1072; &#1089;&#1090;&#1086;&#1088;&#1110;&#1085;&#1082;&#1072; &#1079; &#1074;&#1080;&#1073;&#1086;&#1088;&#1086;&#1084; &#1089;&#1094;&#1077;&#1085;&#1072;&#1088;&#1110;&#1102; &#1090;&#1072; &#1096;&#1074;&#1080;&#1076;&#1082;&#1080;&#1084; &#1087;&#1086;&#1096;&#1091;&#1082;&#1086;&#1084;">&#1043;&#1086;&#1083;&#1086;&#1074;&#1085;&#1072;</a>
+          <a href="catalog.html" aria-current="page" class="py-3" data-tooltip="&#1059;&#1089;&#1110; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090;&#1080; &#1079; &#1094;&#1110;&#1085;&#1072;&#1084;&#1080;, &#1092;&#1110;&#1083;&#1100;&#1090;&#1088;&#1072;&#1084;&#1080; &#1090;&#1072; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1082;&#1094;&#1110;&#1103;&#1084;&#1080;">&#1050;&#1072;&#1090;&#1072;&#1083;&#1086;&#1075;</a>
+          <a href="quiz.html" class="py-3" data-tooltip="&#1058;&#1077;&#1089;&#1090; &#1110;&#1079; 8 &#1087;&#1080;&#1090;&#1072;&#1085;&#1100;, &#1103;&#1082;&#1097;&#1086; &#1085;&#1077; &#1079;&#1085;&#1072;&#1108;&#1090;&#1077;, &#1103;&#1082;&#1080;&#1081; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090; &#1086;&#1073;&#1088;&#1072;&#1090;&#1080;">&#1055;&#1110;&#1076;&#1073;&#1110;&#1088; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090;&#1072;</a>
+          <a href="booking.html" class="py-3" data-tooltip="&#1054;&#1085;&#1083;&#1072;&#1081;&#1085;-&#1086;&#1092;&#1086;&#1088;&#1084;&#1083;&#1077;&#1085;&#1085;&#1103; &#1086;&#1088;&#1077;&#1085;&#1076;&#1080;, &#1074;&#1080;&#1073;&#1110;&#1088; &#1076;&#1072;&#1090; &#1090;&#1072; &#1088;&#1086;&#1079;&#1088;&#1072;&#1093;&#1091;&#1085;&#1086;&#1082; &#1095;&#1077;&#1082;&#1072;">&#1047;&#1072;&#1073;&#1088;&#1086;&#1085;&#1102;&#1074;&#1072;&#1090;&#1080;</a>
+          <a href="for-owners.html" class="py-3" data-tooltip="&#1044;&#1086;&#1076;&#1072;&#1090;&#1080; &#1074;&#1083;&#1072;&#1089;&#1085;&#1080;&#1081; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090; &#1091; &#1082;&#1072;&#1090;&#1072;&#1083;&#1086;&#1075; &#1090;&#1072; &#1087;&#1086;&#1088;&#1072;&#1093;&#1091;&#1074;&#1072;&#1090;&#1080; &#1076;&#1086;&#1093;&#1110;&#1076;">&#1047;&#1076;&#1072;&#1090;&#1080; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090;</a>
+          <a href="about.html" class="py-3" data-tooltip="&#1055;&#1088;&#1072;&#1074;&#1080;&#1083;&#1072; &#1073;&#1077;&#1079;&#1087;&#1077;&#1095;&#1085;&#1086;&#1111; &#1079;&#1072;&#1089;&#1090;&#1072;&#1074;&#1080; Escrow, &#1074;&#1110;&#1076;&#1075;&#1091;&#1082;&#1080; &#1090;&#1072; &#1084;&#1072;&#1087;&#1072; &#1051;&#1100;&#1074;&#1086;&#1074;&#1072;">&#1055;&#1088;&#1086; &#1085;&#1072;&#1089; &#1110; &#1082;&#1086;&#1085;&#1090;&#1072;&#1082;&#1090;&#1080;</a>
+    </nav></details>
+  </div>
+</header>
+<main id="main-content">
+<section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16" aria-labelledby="page-title"><p class="mb-3 text-sm font-bold uppercase tracking-wide text-[#176B3A]">NeighborCraft · Львів</p><h1 id="page-title" class="text-3xl font-extrabold sm:text-4xl">Каталог інструментів</h1><p class="mt-4 max-w-3xl leading-relaxed text-[#595959]">Переглянь 20 інструментів каталогу. Усі позиції доступні для запиту; ціна оренди та застава вказані в картках.</p><p class="mt-4 max-w-3xl text-sm leading-relaxed text-[#595959]">Обирайте інструмент у картці, натискайте «Що, як і де» для деталей — далі переходьте до «Забронювати».</p>
+<p data-tools-error class="mt-4 hidden text-sm text-[#B91C1C]" role="alert"></p>
+<form class="mt-8 grid gap-4 rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-3" data-catalog-search-form action="catalog.html" method="get" role="search" novalidate>
+  <div class="sm:col-span-2 lg:col-span-1">
+    <label for="catalog-search" class="mb-2 block text-sm font-semibold">Пошук</label>
+    <input id="catalog-search" data-catalog-search name="q" type="search" autocomplete="off" spellcheck="false" class="min-h-[44px] w-full rounded-xl border border-[#949494] bg-white px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#121212]" placeholder="Назва або тип" />
+  </div>
+  <div>
+    <label for="filter-category" class="mb-2 block text-sm font-semibold">Категорія</label>
+    <select id="filter-category" data-filter-category class="min-h-[44px] w-full rounded-xl border border-[#949494] bg-white px-3">
+      <option value="">Усі категорії</option>
+    </select>
+  </div>
+  <div>
+    <label for="filter-district" class="mb-2 block text-sm font-semibold">Район Львова</label>
+    <select id="filter-district" data-filter-district class="min-h-[44px] w-full rounded-xl border border-[#949494] bg-white px-3">
+      <option value="">Усі райони</option>
+      <option value="frankivskyi">Франківський район</option>
+      <option value="sykhivskyi">Сихівський район</option>
+      <option value="shevchenkivskyi">Шевченківський район</option>
+      <option value="zaliznychnyi">Залізничний район</option>
+      <option value="lychakivskyi">Личаківський район</option>
+      <option value="halytskyi">Галицький район</option>
+    </select>
+  </div>
+  <div>
+    <label for="catalog-sort" class="mb-2 block text-sm font-semibold">Сортування</label>
+    <select id="catalog-sort" data-catalog-sort class="min-h-[44px] w-full rounded-xl border border-[#949494] bg-white px-3">
+      <option value="popular">Спочатку популярні</option>
+      <option value="name">За назвою</option>
+      <option value="price-asc">Від дешевших до дорожчих</option>
+      <option value="price-desc">Від дорожчих до дешевших</option>
+    </select>
+  </div>
+</form>
+<p data-catalog-status class="mt-5 text-sm text-[#595959]" aria-live="polite">Завантажуємо каталог…</p>
+<p data-gallery-error class="mt-2 hidden text-sm text-[#B91C1C]" role="status"></p>
+<section class="mt-5 overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white" aria-label="Мапа доступних безпечних точок передачі">
+  <div class="flex items-center justify-between gap-3 border-b border-[#E5E7EB] px-5 py-4">
+    <div><h2 class="font-bold">Безпечні точки передачі у Львові</h2><p class="mt-1 text-sm text-[#595959]">Лише публічні місця: без показу домашніх адрес.</p></div>
+  </div>
+  <div id="safe-meetup-map" data-safe-meetup-map class="h-[420px] w-full" aria-label="Інтерактивна мапа Львова"></div>
+</section>
+<div data-tools-grid class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+</section>
+</main>
+<footer id="site-footer" class="bg-[#121212] text-neutral-300">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="min-w-0">
+            <a
+              href="index.html#top"
+              class="inline-flex min-h-[44px] items-center rounded-lg text-lg font-extrabold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212]"
+              >NeighborCraft</a
+            >
+            <p class="mt-4 max-w-xs text-sm leading-relaxed">
+              NeighborCraft допомагає орендувати інструменти поруч і безпечно
+              здавати власне обладнання.
+            </p>
+            <p class="mt-5 text-sm text-[#00E676]">Безпека та довіра</p>
+          </div>
+          <nav class="site-footer-nav min-w-0" aria-label="&#1053;&#1072;&#1074;&#1110;&#1075;&#1072;&#1094;&#1110;&#1103;"><h2 id="footer-nav-title" class="mb-4 font-bold text-white">&#1053;&#1072;&#1074;&#1110;&#1075;&#1072;&#1094;&#1110;&#1103;</h2><ul><li><a href="index.html">&#1043;&#1086;&#1083;&#1086;&#1074;&#1085;&#1072;</a></li><li><a href="catalog.html">&#1050;&#1072;&#1090;&#1072;&#1083;&#1086;&#1075;</a></li><li><a href="quiz.html">&#1055;&#1110;&#1076;&#1073;&#1110;&#1088; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090;&#1072;</a></li><li><a href="booking.html">&#1047;&#1072;&#1073;&#1088;&#1086;&#1085;&#1102;&#1074;&#1072;&#1090;&#1080;</a></li><li><a href="for-owners.html">&#1047;&#1076;&#1072;&#1090;&#1080; &#1110;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090;</a></li><li><a href="about.html">&#1055;&#1088;&#1086; &#1085;&#1072;&#1089; &#1110; &#1082;&#1086;&#1085;&#1090;&#1072;&#1082;&#1090;&#1080;</a></li></ul></nav>
+          <address class="min-w-0 not-italic">
+            <h2 class="mb-4 font-bold text-white">Контакти</h2>
+            <div class="space-y-2 text-sm">
+              <a href="mailto:support@neighborcraft.ua"
+                >support@neighborcraft.ua</a
+              >
+              <p>м. Львів, Україна</p>
+            </div>
+          </address>
+          <div id="list-tool" class="min-w-0">
+            <h2 class="mb-4 font-bold text-white">Маєте інструмент?</h2>
+            <p class="text-sm leading-relaxed">
+              Дайте йому друге життя та отримуйте дохід, коли ним не
+              користуєтеся.
+            </p>
+            <a
+              data-booking-link
+              href="for-owners.html"
+              class="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#00E676] px-4 text-sm font-bold text-[#121212] shadow-sm transition-all duration-200 ease-in-out hover:bg-[#33EB91] hover:shadow-md active:bg-[#00C853] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212]"
+              >Здати інструмент</a
+            >
+          </div>
+        </div>
+        <div class="mt-12 border-t border-white/15 pt-6 text-xs text-neutral-300">
+          <p>© 2026 NeighborCraft</p>
+        </div>
+      </div>
+    </footer>
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer crossorigin="anonymous"></script>
+<script src="assets/js/ui-init.js" defer></script>
+<script src="assets/js/safe-meetup-spots.js" type="module"></script>
+<script src="assets/js/tools-store.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="assets/js/tools.js"></script>
+<script type="module" src="assets/js/theme.js"></script>
+</body>
+</html>

@@ -4,26 +4,19 @@ const REGEX_EMAIL = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 // Шаблон для українського номера з маскою +380 XX XXX XX XX.
 const REGEX_PHONE = /^\+380 \d{2} \d{3} \d{2} \d{2}$/;
 
-// Чекаємо, поки весь HTML-документ повністю завантажиться в браузері, і тільки тоді запускаємо скрипт.
-document.addEventListener("DOMContentLoaded", () => {
-  const { formatDate, formatPhone, formatPrice } = window.NeighborCraftUtils;
-  // Знаходимо в HTML головну форму за її id.
-  const form = document.getElementById("feedback-form");
-  // Знаходимо контейнер (темний оверлей) модального вікна.
-  const successModal = document.getElementById("successModal");
-  // Всередині модалки шукаємо саму білу картку діалогу за атрибутом role="dialog" (знак ? захищає від помилки, якщо successModal не знайдено).
+export function init(root) {
+  const page = root instanceof Document ? root : root.ownerDocument;
+  const utils = window.NeighborCraftUtils;
+  if (!utils) return;
+  const { formatDate, formatPhone, formatPrice } = utils;
+  const form = root.querySelector("[data-feedback-form]");
+  const successModal = root.querySelector("[data-success-modal]");
   const successDialog = successModal?.querySelector('[role="dialog"]');
-  // Знаходимо кнопку закриття всередині модального вікна.
-  const closeModalBtn = document.getElementById("closeModalBtn");
-  // Знаходимо текстове повідомлення всередині модального вікна.
-  const successText = document.getElementById("successText");
-  // Знаходимо абзац, де буде з'являтися підказка для телефону.
-  const phoneHint = document.getElementById("phoneHint");
-  // Знаходимо текстовий елемент всередині підказки телефону.
-  const phoneHintText = document.getElementById("phoneHintText");
-  // Знаходимо кнопку "Виправити", яка підставить запропонований номер.
-  const phoneFixButton = document.getElementById("phoneFixButton");
-  // Знаходимо кнопку відправки форми (type="submit").
+  const closeModalBtn = successModal?.querySelector("[data-modal-close]");
+  const successText = successModal?.querySelector("[data-success-text]");
+  const phoneHint = form?.querySelector("[data-phone-hint]");
+  const phoneHintText = form?.querySelector("[data-phone-hint-text]");
+  const phoneFixButton = form?.querySelector("[data-phone-fix]");
   const submitButton = form?.querySelector('button[type="submit"]');
   // Створюємо колекцію Set (унікальний список) для збереження полів, з якими користувач уже взаємодіяв.
   const touchedFields = new Set();
@@ -40,32 +33,35 @@ document.addEventListener("DOMContentLoaded", () => {
   // Прапорець, який показує, чи зараз іде процес відправки (захист від подвійного кліку).
   let isSubmitting = false;
 
-  // Наступні 8 блоків if — це захисні перевірки (Fail-Fast). Якщо в HTML немає потрібного тегу, скрипт зупиниться і видасть зрозумілу помилку в консоль:
-  if (!(form instanceof HTMLFormElement)) {
-    throw new Error('Форму зворотного зв’язку "#feedback-form" не знайдено.');
+  // Скрипт може працювати лише на сторінках із повною формою зворотного зв’язку.
+  if (
+    !(form instanceof HTMLFormElement)
+  ) {
+    return;
   }
   if (!(successModal instanceof HTMLDivElement)) {
-    throw new Error('Модальне вікно "#successModal" не знайдено.');
+    return;
   }
   if (!(successDialog instanceof HTMLDivElement)) {
-    throw new Error('Діалог у "#successModal" не знайдено.');
+    return;
+  }
+  if (!(successText instanceof HTMLElement)) {
+    return;
   }
   if (!(closeModalBtn instanceof HTMLButtonElement)) {
-    throw new Error('Кнопку закриття "#closeModalBtn" не знайдено.');
+    return;
   }
   if (!(phoneHint instanceof HTMLParagraphElement)) {
-    throw new Error('Підказку "#phoneHint" не знайдено.');
+    return;
   }
   if (!(phoneHintText instanceof HTMLSpanElement)) {
-    throw new Error('Текст підказки "#phoneHintText" не знайдено.');
+    return;
   }
   if (!(phoneFixButton instanceof HTMLButtonElement)) {
-    throw new Error(
-      'Кнопку виправлення телефону "#phoneFixButton" не знайдено.',
-    );
+    return;
   }
   if (!(submitButton instanceof HTMLButtonElement)) {
-    throw new Error("Не знайдено кнопку надсилання форми.");
+    return;
   }
 
   // Отримуємо посилання на всі 5 полів форми через нашу допоміжну функцію getInput.
@@ -74,6 +70,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const phoneInput = getInput("phone");
   const messageInput = getInput("message");
   const agreementInput = getInput("consent");
+  if (
+    !nameInput ||
+    !emailInput ||
+    !phoneInput ||
+    !messageInput ||
+    !agreementInput
+  ) {
+    return;
+  }
   // Об'єднуємо всі поля в один масив, щоб потім було зручно проходити по них циклом.
   const formFields = [
     nameInput,
@@ -83,11 +88,11 @@ document.addEventListener("DOMContentLoaded", () => {
     agreementInput,
   ];
   for (const inputElement of formFields) {
-    const errorElement = document.getElementById(`${inputElement.id}Error`);
+    const errorElement = form.querySelector(
+      `[data-error-for="${inputElement.name}"]`,
+    );
     if (!(errorElement instanceof HTMLParagraphElement)) {
-      throw new Error(
-        `Повідомлення про помилку для поля "${inputElement.id}" не знайдено.`,
-      );
+      return;
     }
     errorElementCache.set(inputElement.id, errorElement);
 
@@ -100,52 +105,46 @@ document.addEventListener("DOMContentLoaded", () => {
       icon.classList.contains("peer-data-[valid=true]:block"),
     );
     if (!errorIcon || !successIcon) {
-      throw new Error(`Не знайдено іконки станів поля "${inputElement.id}".`);
+      return;
     }
     statusIconCache.set(inputElement.id, { errorIcon, successIcon });
   }
   // Знаходимо основні блоки сторінки (хедер, мейн, футер), які треба буде заблокувати під час відкриття модалки.
   const backgroundElements = [
-    document.querySelector("header"),
-    document.querySelector("main"),
-    document.querySelector("footer"),
+    root.querySelector("header"),
+    root.querySelector("main"),
+    root.querySelector("footer"),
     // Відфільтровуємо тільки ті елементи, які реально існують на сторінці.
   ].filter((element) => element instanceof HTMLElement);
 
   // Допоміжна функція: шукає поле вводу (input або textarea) за id і перевіряє, чи воно існує.
   function getInput(id) {
-    const element = document.getElementById(id);
+    const element = form.querySelector(`[name="${id}"]`);
     if (!(
       element instanceof HTMLInputElement ||
       element instanceof HTMLTextAreaElement
     )) {
-      throw new Error(`Поле з id="${id}" не знайдено.`);
+      return null;
     }
     return element;
   }
 
   // Допоміжна функція: знаходить абзац <p> з текстом помилки для конкретного поля (наприклад, nameError).
   function getErrorElement(id) {
-    const element = errorElementCache.get(id);
-    if (!element) {
-      throw new Error(`Повідомлення про помилку для поля "${id}" не знайдено.`);
-    }
-    return element;
+    return errorElementCache.get(id) ?? null;
   }
 
   // Допоміжна функція: знаходить SVG-іконки (хрестик і галочку) всередині обгортки поля.
   function getStatusIcons(inputElement) {
-    const icons = statusIconCache.get(inputElement.id);
-    if (!icons) {
-      throw new Error(`Не знайдено іконки станів поля "${inputElement.id}".`);
-    }
-    return icons;
+    return statusIconCache.get(inputElement.id) ?? null;
   }
 
   // Функція вмикає стан ПОМИЛКИ для поля:
   function showErr(inputElement, errorElement, message) {
     // Дістаємо іконки цього поля.
-    const { errorIcon, successIcon } = getStatusIcons(inputElement);
+    const icons = getStatusIcons(inputElement);
+    if (!icons || !errorElement) return;
+    const { errorIcon, successIcon } = icons;
     // Ставимо атрибут aria-invalid="true" (це сигналізує скрінрідерам про помилку і вмикає червону рамку в CSS).
     inputElement.setAttribute("aria-invalid", "true");
     // Видаляємо атрибут успішної валідації, якщо він був.
@@ -163,7 +162,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Функція вмикає стан УСПІХУ для поля:
   function showSuccess(inputElement, errorElement) {
     // Дістаємо іконки цього поля.
-    const { errorIcon, successIcon } = getStatusIcons(inputElement);
+    const icons = getStatusIcons(inputElement);
+    if (!icons || !errorElement) return;
+    const { errorIcon, successIcon } = icons;
     // Ставимо data-valid="true" (вмикає зелену рамку в CSS).
     inputElement.setAttribute("data-valid", "true");
     // Вказуємо, що помилки немає.
@@ -180,7 +181,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Функція скидає поле до НЕЙТРАЛЬНОГО стану (ні помилки, ні успіху):
   function clearError(inputElement, errorElement) {
-    const { errorIcon, successIcon } = getStatusIcons(inputElement);
+    const icons = getStatusIcons(inputElement);
+    if (!icons || !errorElement) return;
+    const { errorIcon, successIcon } = icons;
     // Скидаємо обидва стани (і помилку, і валідність).
     inputElement.setAttribute("aria-invalid", "false");
     inputElement.removeAttribute("data-valid");
@@ -248,18 +251,23 @@ document.addEventListener("DOMContentLoaded", () => {
   function validateName() {
     const inputElement = nameInput;
     const errorElement = getErrorElement("name");
+    if (!errorElement) return false;
     // Прибираємо зайві пробіли на початку і в кінці рядка.
     const value = inputElement.value.trim();
-    // Перевіряємо, щоб довжина була від 2 до 50 символів.
-    const valid = value.length >= 2 && value.length <= 50;
+    const allowedCharacters = /^[\p{L}'’\-\s]+$/u;
+    if (value.length < 2) {
+      showErr(inputElement, errorElement, "Ім'я повинно містити не менше 2 символів");
+      return false;
+    }
+    if (value.length > 50) {
+      showErr(inputElement, errorElement, "Ім'я не може перевищувати 50 символів");
+      return false;
+    }
+    const valid = allowedCharacters.test(value);
     if (valid) {
       showSuccess(inputElement, errorElement);
     } else {
-      showErr(
-        inputElement,
-        errorElement,
-        "Ім'я повинно містити не менше 2 символів.",
-      );
+      showErr(inputElement, errorElement, "Ім'я може містити лише літери, пробіли, дефіс і апостроф");
     }
     return valid;
   }
@@ -268,6 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function validateEmail() {
     const inputElement = emailInput;
     const errorElement = getErrorElement("email");
+    if (!errorElement) return false;
     const value = inputElement.value.trim();
     // Перевіряємо, щоб рядок не був порожнім, не перевищував 254 символи (стандарт для пошти) і відповідав REGEX_EMAIL.
     const valid =
@@ -288,6 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function validatePhone() {
     const inputElement = phoneInput;
     const errorElement = getErrorElement("phone");
+    if (!errorElement) return false;
     const value = inputElement.value.trim();
 
     // Якщо поле взагалі порожнє — показуємо помилку і ховаємо підказку автовиправлення.
@@ -327,13 +337,18 @@ document.addEventListener("DOMContentLoaded", () => {
   function validateMessage() {
     const inputElement = messageInput;
     const errorElement = getErrorElement("message");
+    if (!errorElement) return false;
     const value = inputElement.value.trim();
     if (window.neighborCraftState?.mode !== "question") {
       clearError(inputElement, errorElement);
       return true;
     }
 
-    const valid = value.length >= 10 && value.length <= 1000;
+    if (value.length > 1000) {
+      showErr(inputElement, errorElement, "Повідомлення не може перевищувати 1000 символів");
+      return false;
+    }
+    const valid = value.length >= 10;
     if (valid) {
       showSuccess(inputElement, errorElement);
     } else {
@@ -350,6 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function validateAgreement() {
     const inputElement = agreementInput;
     const errorElement = getErrorElement("consent");
+    if (!errorElement) return false;
     // Перевіряємо властивість .checked (чи стоїть галочка).
     if (inputElement.checked) {
       showSuccess(inputElement, errorElement);
@@ -393,8 +409,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       let confirmationText = "Дякуємо! Ваше повідомлення успішно надіслано.";
       if (mode === "booking") {
-        const requestNumber = `NC-${Math.floor(1000 + Math.random() * 9000)}`;
-        confirmationText = `Дякуємо, ${state.name}! Заявку #${requestNumber} створено. Дати оренди: ${formatDate(state.dateFrom)}–${formatDate(state.dateTo)}. До сплати: ${formatPrice(state.totalPrice)} + 1 000 ₴ застави.`;
+        const priceText =
+          state.totalPrice === null
+            ? "Вартість потрібно узгодити з власником."
+            : `Попередня вартість: ${formatPrice(state.totalPrice)}.`;
+        const optionText = state.rentalOption ? ` Комплектація: ${state.rentalOption}.` : "";
+        const depositText = Number.isFinite(state.deposit) ? ` Застава: ${formatPrice(state.deposit)}.` : "";
+        confirmationText = `Демо-запит для інструмента «${state.toolName}» підготовлено.${optionText}${depositText} Дати оренди: ${formatDate(state.dateFrom)} — ${formatDate(state.dateTo)} ${priceText}`;
       }
 
       window.openSuccessModal({
@@ -410,7 +431,10 @@ document.addEventListener("DOMContentLoaded", () => {
             clearError(inputElement, getErrorElement(inputElement.id));
           }
           submitButton.disabled = false;
-          submitButton.textContent = "Підтвердити бронювання";
+          submitButton.textContent =
+            window.neighborCraftState?.mode === "question"
+              ? "Надіслати повідомлення"
+              : "Підтвердити бронювання";
           isSubmitting = false;
         },
       });
@@ -431,7 +455,7 @@ document.addEventListener("DOMContentLoaded", () => {
       element.setAttribute("aria-hidden", "true");
     }
     // Забороняємо прокручування (скрол) сторінки.
-    document.body.classList.add("overflow-hidden");
+    page.body.classList.add("overflow-hidden");
   }
 
   // Розблоковує фоновий контент після закриття модального вікна:
@@ -449,7 +473,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     backgroundState = [];
     // Повертаємо можливість прокручувати сторінку.
-    document.body.classList.remove("overflow-hidden");
+    page.body.classList.remove("overflow-hidden");
   }
 
   // "Пастка фокусу" (Focus Trap) для клавіатури всередині модального вікна:
@@ -482,11 +506,11 @@ document.addEventListener("DOMContentLoaded", () => {
       event.preventDefault();
       firstElement.focus();
       // Якщо натиснуто Shift+Tab на першому елементі — перекидаємо фокус на останній (замикаємо коло).
-    } else if (event.shiftKey && document.activeElement === firstElement) {
+    } else if (event.shiftKey && page.activeElement === firstElement) {
       event.preventDefault();
       lastElement.focus();
       // Якщо натиснуто Tab на останньому елементі — перекидаємо фокус на перший.
-    } else if (!event.shiftKey && document.activeElement === lastElement) {
+    } else if (!event.shiftKey && page.activeElement === lastElement) {
       event.preventDefault();
       firstElement.focus();
     }
@@ -499,7 +523,7 @@ document.addEventListener("DOMContentLoaded", () => {
     successModal.classList.remove("hidden");
     successModal.classList.add("flex");
     // Вмикаємо прослуховування клавіш (Escape і Tab).
-    document.addEventListener("keydown", trapModalFocus);
+    page.addEventListener("keydown", trapModalFocus);
     // Переводимо фокус на кнопку закриття модального вікна.
     closeModalBtn.focus();
   }
@@ -507,7 +531,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Закриває модальне вікно:
   function closeModal() {
     // Вимикаємо прослуховування клавіш модалки.
-    document.removeEventListener("keydown", trapModalFocus);
+    page.removeEventListener("keydown", trapModalFocus);
     // Ховаємо вікно.
     successModal.classList.remove("flex");
     successModal.classList.add("hidden");
@@ -528,7 +552,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Публічний метод для показу модалки іншою формою без дублювання розмітки.
   window.openSuccessModal = ({ text, returnFocus, onClose }) => {
-    const successText = document.getElementById("successText");
+    const successText = successModal.querySelector("[data-success-text]");
     if (successText instanceof HTMLElement) successText.textContent = text;
     lastFocusedElement = returnFocus;
     modalCloseCallback = onClose ?? null;
@@ -620,26 +644,19 @@ document.addEventListener("DOMContentLoaded", () => {
       mode === "booking"
         ? window.validateBookingDates()
         : { valid: true, firstInvalidField: null };
+    const selectionResult =
+      mode === "booking"
+        ? window.validateBookingSelection()
+        : { valid: true, firstInvalidField: null };
     // Запускаємо загальну перевірку форми.
     const result = validateForm();
     if (!datesResult.valid && datesResult.firstInvalidField) {
       datesResult.firstInvalidField.focus();
       return;
     }
-    if (mode === "booking") {
-      const rentDaysInput = document.getElementById("rent-days");
-      const rentDays = Number(rentDaysInput?.value);
-      if (!Number.isInteger(rentDays) || rentDays < 1 || rentDays > 30) {
-        if (rentDaysInput instanceof HTMLInputElement) {
-          rentDaysInput.dataset.validationMessage =
-            rentDaysInput.value.trim() === ""
-              ? "Вкажіть кількість діб від 1 до 30."
-              : "Вкажіть ціле число діб від 1 до 30.";
-          window.updateRentalCalculator();
-          rentDaysInput.focus();
-        }
-        return;
-      }
+    if (!selectionResult.valid && selectionResult.firstInvalidField) {
+      selectionResult.firstInvalidField.focus();
+      return;
     }
     // Якщо є хоч одна помилка — ставимо курсор (фокус) у перше невалідне поле і зупиняємо відправку.
     if (!result.valid && result.firstInvalidField) {
@@ -660,4 +677,6 @@ document.addEventListener("DOMContentLoaded", () => {
       closeModal();
     }
   });
-});
+}
+
+init(document);

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" fill="none">
+  <rect width="600" height="400" fill="#F4F3EE"/>
+  <rect x="218" y="106" width="164" height="124" rx="20" fill="#D9FBE8" stroke="#176B3A" stroke-width="8"/>
+  <path d="M258 106V88C258 76.954 266.954 68 278 68H322C333.046 68 342 76.954 342 88V106" stroke="#176B3A" stroke-width="8"/>
+  <path d="M218 158H382M288 158V174H312V158" stroke="#176B3A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="282" fill="#121212" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Фото інструмента</text>
+  <text x="300" y="316" fill="#595959" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">буде додано</text>
+</svg>
