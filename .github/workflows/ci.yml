@@ -1,0 +1,41 @@
+name: NeighborCraft CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check required project pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in index.html catalog.html quiz.html booking.html for-owners.html about.html; do
+            if [[ ! -f "$file" ]]; then
+              echo "::error::Required file not found: $file"
+              exit 1
+            fi
+          done
+
+      - name: Validate tools JSON
+        run: node --input-type=commonjs -e 'JSON.parse(require("node:fs").readFileSync("data/tools.json", "utf8")); console.log("data/tools.json is valid JSON");'
+
+      - name: Validate HTML structure
+        run: npx --yes html-validate@latest --rule close-order:error --rule no-dup-attr:error ./*.html
