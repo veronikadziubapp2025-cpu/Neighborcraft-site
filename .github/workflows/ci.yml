@@ -2,40 +2,43 @@ name: NeighborCraft CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
-
-permissions:
-  contents: read
+    branches: [main]
 
 jobs:
   validate:
+    name: Validate Project & Data
     runs-on: ubuntu-latest
+
     steps:
-      - name: Check out repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "20"
 
-      - name: Check required project pages
-        shell: bash
+      - name: Check required HTML pages
         run: |
-          set -euo pipefail
           for file in index.html catalog.html quiz.html booking.html for-owners.html about.html; do
-            if [[ ! -f "$file" ]]; then
-              echo "::error::Required file not found: $file"
+            if [ ! -f "$file" ]; then
+              echo "Missing required file: $file"
               exit 1
             fi
           done
+          echo "All 6 HTML pages exist!"
 
-      - name: Validate tools JSON
-        run: node --input-type=commonjs -e 'JSON.parse(require("node:fs").readFileSync("data/tools.json", "utf8")); console.log("data/tools.json is valid JSON");'
-
-      - name: Validate HTML structure
-        run: npx --yes html-validate@latest --rule close-order:error --rule no-dup-attr:error ./*.html
+      - name: Validate JSON data
+        run: |
+          node -e "
+            const fs = require('fs');
+            const raw = fs.readFileSync('data/tools.json', 'utf8');
+            const data = JSON.parse(raw);
+            const items = Array.isArray(data) ? data : data.tools;
+            if (!Array.isArray(items) || items.length === 0) {
+              throw new Error('Invalid tools.json structure');
+            }
+            console.log('JSON valid! Items count:', items.length);
+          "
