@@ -19,7 +19,14 @@
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
-  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    if (location.hostname && !["localhost", "127.0.0.1", "::1"].includes(location.hostname)) {
+      const insights = document.createElement("script");
+      insights.defer = true;
+      insights.src = "/_vercel/insights/script.js";
+      document.head.append(insights);
+    }
+  </script>
 </head>
 <body
     id="top"

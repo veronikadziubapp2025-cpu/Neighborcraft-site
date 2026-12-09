@@ -392,7 +392,7 @@ export function init(root) {
     const popularIds = new Set([
       "bosch-gbh-2-26",
       "dewalt-laser-level",
-      "karcher-pressure-washer",
+      "karcher-k5-pressure-washer",
       "makita-cordless-drill",
       "angle-grinder",
       "orbital-sander",
@@ -468,7 +468,7 @@ export function init(root) {
     const popularIds = new Set([
       "bosch-gbh-2-26",
       "dewalt-laser-level",
-      "karcher-pressure-washer",
+      "karcher-k5-pressure-washer",
       "makita-cordless-drill",
       "angle-grinder",
       "orbital-sander",

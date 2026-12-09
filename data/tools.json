@@ -4,17 +4,12 @@
     "name": "Перфоратор Bosch GBH 2-26",
     "category": "perforators",
     "categoryLabel": "Перфоратори",
-    "image": "assets/images/bosch-gbh-2-26.jpg",
+    "image": "assets/images/tools/bosch-gbh-2-26.webp",
     "imageAlt": "Перфоратор Bosch GBH 2-26",
     "pricePerDay": 450,
     "deposit": 1000,
     "availability": "available",
-    "tags": [
-      "shelf",
-      "demolition",
-      "concrete",
-      "brick"
-    ],
+    "tags": ["shelf", "demolition", "concrete", "brick"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -69,9 +64,7 @@
     "pricePerDay": 320,
     "deposit": 1200,
     "availability": "available",
-    "tags": [
-      "measuring"
-    ],
+    "tags": ["measuring"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -117,63 +110,6 @@
     "lng": 24.0478
   },
   {
-    "id": "karcher-pressure-washer",
-    "name": "Мийка високого тиску Kärcher",
-    "category": "pressure-washers",
-    "categoryLabel": "Мийки високого тиску",
-    "image": "assets/images/tools/karcher-pressure-washer.webp",
-    "imageAlt": "Мийка високого тиску Kärcher",
-    "pricePerDay": 400,
-    "deposit": 1500,
-    "availability": "available",
-    "tags": [
-      "cleaning"
-    ],
-    "rentalOptions": [
-      {
-        "id": "basic",
-        "label": "Базова комплектація (+0 ₴/доба)",
-        "pricePerDay": 0
-      },
-      {
-        "id": "consumables",
-        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
-        "pricePerDay": 50
-      },
-      {
-        "id": "full",
-        "label": "Повний комплект (+90 ₴/доба)",
-        "pricePerDay": 90
-      }
-    ],
-    "options": [
-      {
-        "id": "basic",
-        "label": "Базова комплектація (+0 ₴/доба)",
-        "pricePerDay": 0
-      },
-      {
-        "id": "consumables",
-        "label": "Комплект із витратниками/насадками (+50 ₴/доба)",
-        "pricePerDay": 50
-      },
-      {
-        "id": "full",
-        "label": "Повний комплект (+90 ₴/доба)",
-        "pricePerDay": 90
-      }
-    ],
-    "description": "Для очищення автомобіля, доріжок, терас і садового обладнання струменем води під тиском.",
-    "howToUse": "Під’єднайте подачу води до ввімкнення, починайте з широкої насадки та не спрямовуйте струмінь на людей чи крихкі поверхні.",
-    "pickupLocation": "Шевченківський район; ТРЦ Forum Lviv",
-    "district": "shevchenkivskyi",
-    "districtLabel": "Шевченківський район",
-    "meetupSpotId": "forum-lviv",
-    "meetupSpotName": "ТРЦ Forum Lviv",
-    "lat": 49.85013,
-    "lng": 24.02278
-  },
-  {
     "id": "makita-cordless-drill",
     "name": "Акумуляторний дриль Makita",
     "category": "drills",
@@ -183,11 +119,7 @@
     "pricePerDay": 300,
     "deposit": 900,
     "availability": "available",
-    "tags": [
-      "shelf",
-      "wood",
-      "brick"
-    ],
+    "tags": ["shelf", "wood", "brick"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -242,11 +174,7 @@
     "pricePerDay": 300,
     "deposit": 800,
     "availability": "available",
-    "tags": [
-      "shelf",
-      "wood",
-      "brick"
-    ],
+    "tags": ["shelf", "wood", "brick"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -301,12 +229,7 @@
     "pricePerDay": 250,
     "deposit": 700,
     "availability": "available",
-    "tags": [
-      "demolition",
-      "concrete",
-      "brick",
-      "wood"
-    ],
+    "tags": ["demolition", "concrete", "brick", "wood"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -361,10 +284,7 @@
     "pricePerDay": 220,
     "deposit": 600,
     "availability": "available",
-    "tags": [
-      "shelf",
-      "wood"
-    ],
+    "tags": ["shelf", "wood"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -419,10 +339,7 @@
     "pricePerDay": 240,
     "deposit": 700,
     "availability": "available",
-    "tags": [
-      "painting",
-      "wood"
-    ],
+    "tags": ["painting", "wood"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -477,10 +394,7 @@
     "pricePerDay": 350,
     "deposit": 1000,
     "availability": "available",
-    "tags": [
-      "cleaning",
-      "wood"
-    ],
+    "tags": ["cleaning", "wood"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -535,12 +449,7 @@
     "pricePerDay": 320,
     "deposit": 1200,
     "availability": "available",
-    "tags": [
-      "measuring",
-      "concrete",
-      "brick",
-      "wood"
-    ],
+    "tags": ["measuring", "concrete", "brick", "wood"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -595,9 +504,7 @@
     "pricePerDay": 180,
     "deposit": 600,
     "availability": "available",
-    "tags": [
-      "measuring"
-    ],
+    "tags": ["measuring"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -652,12 +559,7 @@
     "pricePerDay": 150,
     "deposit": 500,
     "availability": "available",
-    "tags": [
-      "measuring",
-      "concrete",
-      "brick",
-      "wood"
-    ],
+    "tags": ["measuring", "concrete", "brick", "wood"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -707,15 +609,12 @@
     "name": "Мийка високого тиску Kärcher K5",
     "category": "cleaning-garden",
     "categoryLabel": "Прибирання і сад",
-    "image": "assets/images/tools/karcher-pressure-washer.webp",
+    "image": "assets/images/tools/karcher-k5.webp",
     "imageAlt": "Мийка високого тиску Kärcher K5",
     "pricePerDay": 400,
     "deposit": 1500,
     "availability": "available",
-    "tags": [
-      "cleaning",
-      "yard"
-    ],
+    "tags": ["cleaning", "yard"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -770,10 +669,7 @@
     "pricePerDay": 280,
     "deposit": 900,
     "availability": "available",
-    "tags": [
-      "cleaning",
-      "demolition"
-    ],
+    "tags": ["cleaning", "demolition"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -828,10 +724,7 @@
     "pricePerDay": 250,
     "deposit": 800,
     "availability": "available",
-    "tags": [
-      "cleaning",
-      "yard"
-    ],
+    "tags": ["cleaning", "yard"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -886,10 +779,7 @@
     "pricePerDay": 300,
     "deposit": 900,
     "availability": "available",
-    "tags": [
-      "painting",
-      "wood"
-    ],
+    "tags": ["painting", "wood"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -944,11 +834,7 @@
     "pricePerDay": 220,
     "deposit": 700,
     "availability": "available",
-    "tags": [
-      "demolition",
-      "concrete",
-      "brick"
-    ],
+    "tags": ["demolition", "concrete", "brick"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -1003,9 +889,7 @@
     "pricePerDay": 150,
     "deposit": 500,
     "availability": "available",
-    "tags": [
-      "painting"
-    ],
+    "tags": ["painting"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -1060,10 +944,7 @@
     "pricePerDay": 260,
     "deposit": 800,
     "availability": "available",
-    "tags": [
-      "cleaning",
-      "bathroom"
-    ],
+    "tags": ["cleaning", "bathroom"],
     "rentalOptions": [
       {
         "id": "basic",
@@ -1118,10 +999,7 @@
     "pricePerDay": 350,
     "deposit": 1500,
     "availability": "available",
-    "tags": [
-      "other",
-      "measuring"
-    ],
+    "tags": ["other", "measuring"],
     "rentalOptions": [
       {
         "id": "basic",

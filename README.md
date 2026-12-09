@@ -1,6 +1,7 @@
 # NeighborCraft — Платформа сусідської оренди інструментів у Львові
 
 Вебсервіс формату peer-to-peer (P2P) для локальної оренди перевірених будівельних і садових інструментів між мешканцями одного району у Львові. Проєкт створено як прототип із повною клієнтською бізнес-логікою без використання бекенду.
+git add README.md
 
 - **Живий сайт (Vercel):** [https://neighborcraft-lviv.vercel.app/](https://neighborcraft-lviv.vercel.app/)
 - **Репозиторій (GitHub):** [https://github.com/veronikadziubapp2025-cpu/Neighborcraft-site](https://github.com/veronikadziubapp2025-cpu/Neighborcraft-site)

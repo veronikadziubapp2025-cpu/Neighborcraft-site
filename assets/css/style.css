@@ -1246,17 +1246,8 @@ html.dark .quiz-option.selected, html[data-theme="dark"] .quiz-option.selected {
   min-width: 0;
 }
 
-@media (min-width: 1024px) {
-  .booking-layout {
-    grid-template-columns: minmax(0, 7fr) minmax(20rem, 5fr);
-  }
-
-  .booking-layout > aside {
-    position: sticky;
-    top: 6rem;
-    align-self: start;
-  }
-}
+.border-red-500 { border-color: #ef4444; }
+.border-emerald-500 { border-color: #10b981; }
 
 .option-card { border: 1px solid #e5e7eb; background: #fff; border-radius: .75rem; padding: .75rem; }
 .option-card:has(input:checked) { border-color: #00c853; background: #edfff5; }

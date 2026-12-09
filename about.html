@@ -19,7 +19,14 @@
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
-  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    if (location.hostname && !["localhost", "127.0.0.1", "::1"].includes(location.hostname)) {
+      const insights = document.createElement("script");
+      insights.defer = true;
+      insights.src = "/_vercel/insights/script.js";
+      document.head.append(insights);
+    }
+  </script>
   
 </head>
 <body
@@ -72,7 +79,7 @@
   <form data-feedback-form novalidate class="grid gap-4 rounded-2xl border border-[#E5E7EB] bg-[#F4F3EE] p-5 sm:p-6">
     <div><label for="feedback-name" class="mb-2 block text-sm font-semibold">Ім’я</label><input id="feedback-name" name="name" autocomplete="name" class="min-h-[44px] w-full rounded-xl border border-[#949494] bg-white px-3"><p data-error-for="name" class="mt-1 hidden text-sm text-[#B91C1C]" role="alert"></p></div>
     <div><label for="feedback-email" class="mb-2 block text-sm font-semibold">Email</label><input id="feedback-email" name="email" type="email" autocomplete="email" class="min-h-[44px] w-full rounded-xl border border-[#949494] bg-white px-3"><p data-error-for="email" class="mt-1 hidden text-sm text-[#B91C1C]" role="alert"></p></div>
-    <div><label for="feedback-phone" class="mb-2 block text-sm font-semibold">Телефон</label><input id="feedback-phone" name="phone" type="tel" inputmode="tel" maxlength="17" autocomplete="tel" value="+380 " class="min-h-[44px] w-full rounded-xl border border-[#949494] bg-white px-3"><p data-error-for="phone" class="mt-1 hidden text-sm text-[#B91C1C]" role="alert"></p></div>
+    <div><label for="feedback-phone" class="mb-2 block text-sm font-semibold">Телефон</label><input id="feedback-phone" name="phone" type="tel" inputmode="tel" maxlength="13" autocomplete="tel" value="+380" class="min-h-[44px] w-full rounded-xl border border-[#949494] bg-white px-3"><p data-error-for="phone" class="mt-1 hidden text-sm text-[#B91C1C]" role="alert"></p></div>
     <div><label for="feedback-message" class="mb-2 block text-sm font-semibold">Повідомлення</label><textarea id="feedback-message" name="message" rows="5" maxlength="500" class="w-full rounded-xl border border-[#949494] bg-white px-3 py-2"></textarea><p data-error-for="message" class="mt-1 hidden text-sm text-[#B91C1C]" role="alert"></p></div>
     <label class="flex min-h-[44px] items-center gap-2 text-sm"><input name="consent" type="checkbox" class="h-4 w-4 accent-[#00E676]">Погоджуюся на обробку персональних даних</label><p data-error-for="consent" class="hidden text-sm text-[#B91C1C]" role="alert"></p>
     <button type="submit" class="min-h-[48px] rounded-xl bg-[#00E676] px-5 font-bold text-[#121212]">Надіслати запит</button>
@@ -200,7 +207,8 @@
       </div>
     </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/js/ui-init.js?v=2" defer></script>
+  <script src="assets/js/ui-init.js?v=2" defer></script>
+  <script type="module" src="assets/js/validation.js"></script>
 <script type="module" src="assets/js/about-safe-spots.js"></script>
 <script type="module" src="assets/js/theme.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer crossorigin="anonymous"></script>
